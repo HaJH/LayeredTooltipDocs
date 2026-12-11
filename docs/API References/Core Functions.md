@@ -21,7 +21,7 @@ static void RegisterWidgetAsTooltipTrigger(UWidget* InWidget, const FLayeredTool
 
 | Member | Default | Description |
 | --- | --- | --- |
-| `TooltipText` | Empty | Text to display. The default text provider uses this first when it is set. |
+| `TooltipText` | Empty | Text to display |
 | `TooltipData` | Empty | Key-value metadata passed to the text provider and tooltip widget |
 | `bCanBePinned` | `true` | If false, this trigger's tooltip cannot be pinned |
 | `TriggerPayload` | `nullptr` | Object passed to the text provider and tooltip widget |
