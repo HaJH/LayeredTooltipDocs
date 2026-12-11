@@ -85,6 +85,8 @@ FText UDynamicTextProvider::ResolveText_Implementation(const FLayeredToolTipTrig
 
 ##### Safe Usage
 
+Registering a trigger does not keep its payload alive. Hold your own reference to the object for as long as the tooltip needs it, and check `TriggerPayload` for null before using it. Once the object is garbage collected, `TriggerPayload` becomes null (1.3+).
+
 **Caching with Weak References:**
 
 ```cpp

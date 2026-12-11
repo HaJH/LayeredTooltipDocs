@@ -12,6 +12,8 @@
 - Add the `ILayeredTooltipWidget` interface in `Class Settings → Interfaces → Implemented Interfaces`
 - Implement each interface function in Blueprint
 
+> Tooltip widgets that implement the interface only in Blueprint require 1.3+. In earlier versions, use `LayeredTooltipUserWidget` as the parent class instead.
+
 ![Custom Tooltip Widget-20250802145119869.webp](/assets/Custom%20Tooltip%20Widget/Custom%20Tooltip%20Widget-20250802145119869.webp)
 
 **C++ Implementation:**

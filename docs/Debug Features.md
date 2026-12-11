@@ -24,9 +24,10 @@ Check `Project Settings → Plugins → LayeredTooltip Settings → Layered Tool
 
 **Log Output:**
 
-- Log tooltip registration/unregistration events
-- Track trigger state changes
-- Output metadata content
+In 1.3+, the Output Log shows the following under `LogLayeredTooltip`:
+
+- Triggers being registered, with their metadata, and unregistered
+- Tooltips being shown, pinned, and closed
 
 #### Checking Debug Information
 

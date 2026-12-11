@@ -3,6 +3,18 @@ sidebar_position: 9
 ---
 > What changed in each version of the plugin. For the plugin version available for your engine, see [Supported Versions](./Getting%20Started/Installation.md#supported-versions).
 
+#### 1.3
+
+*December 11, 2026*
+
+- **Fixed:** A crash when hovering a trigger whose tooltip text contains nested tooltips.
+- **Fixed:** Crashes when triggers are registered while a tooltip is being pinned or closed.
+- **Fixed:** Trigger payloads turning into invalid pointers after garbage collection. They now become null. See [Safe Usage](./Best%20Practices/Using%20Payloads%20in%20Tooltip%20Data.md#safe-usage).
+- **Fixed:** Tooltip widgets that implement `ILayeredTooltipWidget` only in Blueprint not being shown.
+- **Fixed:** The pin countdown staying on screen when automatic pinning is turned off with [`SetAutoPinEnabled`](./API%20References/Core%20Functions.md#c-subsystem).
+- **Improved:** [`OnLayeredTooltipPinned`](./API%20References/Interfaces/ILayeredTooltipWidget%20API%20Reference.md#onlayeredtooltippinned) is now called with `false` just before a pinned tooltip closes.
+- **Improved:** [Debug mode](./Debug%20Features.md) now logs tooltip registration, display, pinning, and closing.
+
 #### 1.2
 
 *December 10, 2026*

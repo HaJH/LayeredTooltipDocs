@@ -77,7 +77,7 @@ UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "LayeredTooltip|Pi
 void OnLayeredTooltipPinned(bool bPinned);
 ```
 
-- **Called:** When pin state changes
+- **Called:** With `true` when the tooltip is pinned, and with `false` just before a pinned tooltip closes (1.3+)
 - **Parameters:** `bPinned` - Pin state
 
 ##### OnLayeredTooltipStartTimer

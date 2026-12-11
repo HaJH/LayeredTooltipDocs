@@ -279,7 +279,7 @@ void SetAutoPinEnabled(bool bEnabled);
 - **Description:** Turns automatic pinning on hover on or off. Enabled by default.
 - **Purpose:** Prevent tooltips from pinning while the player is doing something else, such as dragging an item
 - **Behavior:**
-    - Turning it off cancels a pin countdown in progress
+    - Turning it off cancels a pin countdown in progress, and hides it in 1.3+
     - Tooltips still appear on hover, and tooltips that are already pinned stay pinned
     - `PinTooltip` and `ForceShowAndPinTooltip` still work
     - The value is kept until you change it or the game instance ends

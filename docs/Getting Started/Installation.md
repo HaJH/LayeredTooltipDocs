@@ -8,10 +8,10 @@ sidebar_position: 1
 
 | Unreal Engine | Plugin version |
 | --- | --- |
-| 5.8, 5.9 | 1.2 |
+| 5.8, 5.9 | 1.3 |
 | 5.5, 5.6, 5.7 | 1.0 |
 
-Features marked **1.1+** or **1.2+** in this documentation are not available in the 1.0 builds. See the [Release Notes](../Release%20Notes.md) for what changed in each version.
+Features marked **1.1+**, **1.2+**, or **1.3+** in this documentation are not available in the 1.0 builds. See the [Release Notes](../Release%20Notes.md) for what changed in each version.
 
 #### Installing the Plugin
 
