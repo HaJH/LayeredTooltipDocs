@@ -13,9 +13,8 @@ sidebar_position: 2
 **Tooltip Position Offset**
 
 - **Default:** `(4, 4)`
-- **Purpose:** Distance from mouse cursor to tooltip. X is the horizontal distance and Y is the distance above the cursor.
-- **Placement:** The tooltip opens above and to the right of the cursor, or to the left when there is not enough room on the right. It is kept inside the top and bottom of the viewport.
-- **While following the cursor (1.2+):** The tooltip stays on its current side for as long as it fits there, and switches sides only when it no longer fits. The side is chosen again each time the tooltip opens.
+- **Purpose:** Distance from mouse cursor to tooltip
+- **While following the cursor (1.2+):** The tooltip stays on its current side, left or right, for as long as it fits there. The side is chosen again each time the tooltip opens.
 
 #### Advanced Settings for Customization
 
@@ -75,9 +74,9 @@ sidebar_position: 2
 **Layered Tooltip Debug**
 
 - **Default:** `false`
-- **When Enabled:** Shows tooltip trigger areas and trigger object names on screen (editor only)
+- **When Enabled:** Shows tooltip trigger areas and outputs detailed logs
 - **Purpose:** Diagnose issues when tooltips don't work
 
 #### Important Notes
 
-- The widget and text provider classes are loaded when the game starts. Restart Play In Editor after changing them.
+- Editor restart may be required when changing widget/text provider classes.

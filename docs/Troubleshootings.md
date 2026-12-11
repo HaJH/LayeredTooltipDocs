@@ -58,8 +58,7 @@ sidebar_position: 8
 **Tooltip Widget:**
 
 - Verify `ILayeredTooltipWidget` interface implementation
-- Confirm the widget Blueprint's parent class is `LayeredTooltipUserWidget` (or derives from it)
-- In C++, confirm `GetOnTooltipDestroyDelegate()` is implemented and broadcast when the widget is destroyed
+- Confirm `GetOnTooltipDestroyDelegate()` implementation
 - Check widget class is set in plugin settings
 
 **Tooltip Object (C++ Only):**
@@ -72,7 +71,7 @@ sidebar_position: 8
 
 **Settings Application:**
 
-- After changing the widget or text provider class, restart Play In Editor
+- Some settings require editor restart
 - Check project settings file (`DefaultGame.ini`)
 
 **Plugin Activation:**

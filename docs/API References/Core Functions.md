@@ -110,7 +110,7 @@ static void SetTooltipTriggerOffset(UObject* InTriggerObject, const FVector2D& I
 
 - **Description:** Set position offset for specific trigger
 - **Parameters:**
-    - `InOffset`: Distance from the anchor in pixels (x: horizontal distance, y: distance above). Overrides **Tooltip Position Offset** in the plugin settings.
+    - `InOffset`: Pixel offset (x: left/right, y: up/down)
 
 #### Query Functions
 

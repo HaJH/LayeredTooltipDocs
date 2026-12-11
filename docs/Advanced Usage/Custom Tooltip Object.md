@@ -89,7 +89,7 @@ virtual bool ShouldObjectTriggerTooltip() const override
 
 **OverrideTooltipPositionInViewport()**
 
-- Customize tooltip position. `OutPosition` replaces the cursor position, so the tooltip offset and screen boundaries still apply.
+- Customize tooltip position
 - Return `false` to use default cursor position
 
 ```cpp

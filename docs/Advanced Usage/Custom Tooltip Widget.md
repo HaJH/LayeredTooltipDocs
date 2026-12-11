@@ -5,12 +5,12 @@
 
 **Blueprint Implementation:**
 
-1. Create a widget Blueprint and set its parent class to `LayeredTooltipUserWidget`, which already implements the `ILayeredTooltipWidget` interface.
-2. Implement each interface function in Blueprint.
+![Custom Tooltip Widget-20250802145617328.webp](/assets/Custom%20Tooltip%20Widget/Custom%20Tooltip%20Widget-20250802145617328.webp) 
 
-:::warning
-Do not add the interface to a regular widget Blueprint through `Class Settings → Interfaces`. The tooltip system needs the native implementation in `LayeredTooltipUserWidget`, and a widget without it fails to open as a tooltip.
-:::
+![Custom Tooltip Widget-20250802145931001.webp](/assets/Custom%20Tooltip%20Widget/Custom%20Tooltip%20Widget-20250802145931001.webp)
+
+- Add the `ILayeredTooltipWidget` interface in `Class Settings → Interfaces → Implemented Interfaces`
+- Implement each interface function in Blueprint
 
 ![Custom Tooltip Widget-20250802145119869.webp](/assets/Custom%20Tooltip%20Widget/Custom%20Tooltip%20Widget-20250802145119869.webp)
 
@@ -18,26 +18,25 @@ Do not add the interface to a regular widget Blueprint through `Class Settings �
 
 ```cpp
 UCLASS()
-class UMyCustomTooltipWidget : public ULayeredTooltipUserWidget
+class UMyCustomTooltipWidget : public UUserWidget, public ILayeredTooltipWidget
 {
     GENERATED_BODY()
 public:
-    // Content
+    // Required implementation
     virtual void InitializeLayeredTooltip_Implementation(const FLayeredToolTipTriggerData& TriggerData) override;
     virtual void SetLayeredTooltipTitle_Implementation(const FText& InText) override;
     virtual void SetLayeredTooltipText_Implementation(const FText& InText) override;
+    virtual FOnTooltipDestroyDelegate& GetOnTooltipDestroyDelegate() override;
     
     // Optional implementation
     virtual void OnLayeredTooltipPinned_Implementation(bool bPinned) override;
     virtual void OnLayeredTooltipStartTimer_Implementation(float Time) override;
     virtual void OnLayeredTooltipStopTimer_Implementation() override;
 
-protected:
-    virtual void NativeDestruct() override;
+private:
+    FOnTooltipDestroyDelegate OnTooltipDestroy;
 };
 ```
-
-`ULayeredTooltipUserWidget` notifies the tooltip system when the widget is destroyed. If you implement `ILayeredTooltipWidget` on another class, you must broadcast `GetOnTooltipDestroyDelegate()` yourself.
 
 #### Advanced Initialization
 
@@ -89,16 +88,13 @@ void UMyCustomTooltipWidget::OnLayeredTooltipPinned_Implementation(bool bPinned)
         // Start real-time updates
         StartRealtimeUpdates();
     }
-}
-
-void UMyCustomTooltipWidget::NativeDestruct()
-{
-    StopRealtimeUpdates();
-    Super::NativeDestruct();
+    else
+    {
+        StopRealtimeUpdates();
+        DetailedInfoPanel->SetVisibility(ESlateVisibility::Hidden);
+    }
 }
 ```
-
-`OnLayeredTooltipPinned` is called with `true` when the tooltip is pinned. It is not called again when the tooltip closes, so clean up in `NativeDestruct`.
 
 **Custom Timer UI:**
 
