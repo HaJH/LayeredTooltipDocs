@@ -57,8 +57,17 @@ Category: weapon
 
 **Runtime Debug Control:**
 
+Enter one of the following in the console to turn debug mode on or off:
+
+```
+set LayeredTooltipSettings bLayeredTooltipDebug 1
+set LayeredTooltipSettings bLayeredTooltipDebug 0
+```
+
+In Blueprints, run the same commands with the **Execute Console Command** node. In C++, you can also change the setting directly:
+
 ```cpp
-// Enable/disable at runtime in Blueprint or C++
+// Enable/disable at runtime in C++
 ULayeredTooltipSettings* Settings = ULayeredTooltipSettings::Get();
 Settings->bLayeredTooltipDebug = true;
 ```
