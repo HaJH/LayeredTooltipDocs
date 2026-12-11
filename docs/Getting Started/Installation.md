@@ -45,6 +45,6 @@ Features marked **1.1+** or **1.2+** in this documentation are not available in 
 
 > A comprehensive sample project demonstrates the tooltip system's structure and usage. The sample includes Blueprints, tooltip UI configuration examples, and related String Tables and Data Tables.
 
-The sample project was made with Unreal Engine 5.5.
+Download the sample for your engine version. Install the plugin to that engine before opening it.
 
-##### [Download](https://drive.google.com/file/d/1KXXJ6dQuyqh8ZUkiq7qAvEDdRokebBEg/view?usp=sharing) | [GitHub](https://github.com/HaJH/LayeredTooltipSample/releases/tag/v1.0_ue5.5)
+##### [UE 5.9](https://github.com/HaJH/LayeredTooltipSample/releases/tag/v1.3_ue5.9) | [UE 5.8](https://github.com/HaJH/LayeredTooltipSample/releases/tag/v1.3_ue5.8) | [UE 5.5](https://github.com/HaJH/LayeredTooltipSample/releases/tag/v1.0_ue5.5)
