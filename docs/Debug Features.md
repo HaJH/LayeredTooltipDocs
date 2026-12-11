@@ -19,7 +19,6 @@ Check `Project Settings → Plugins → LayeredTooltip Settings → Layered Tool
 
 - Highlight registered tooltip trigger areas
 - Display tooltip trigger object information on screen
-- Visualize active tooltip hierarchy structure
 
 ![5.Debug Features-20250802153011109.webp](/assets/Debug%20Features/5.Debug%20Features-20250802153011109.webp)
 
