@@ -28,6 +28,12 @@ sidebar_position: 8
 - Verify `LayeredTooltipDecorator` is added to RichTextBlock
 - Consider using `LayeredTooltipRichTextBlock`
 
+#### Tooltips Not Pinning
+
+- Check that **Can Be Pinned** is enabled in the trigger data
+- Check that automatic pinning has not been turned off with `SetAutoPinEnabled(false)` (C++, 1.2+)
+- Check if `TooltipPinDelay` value is too large
+
 #### Performance Issues
 
 **Excessive Trigger Registration:**
@@ -52,7 +58,8 @@ sidebar_position: 8
 **Tooltip Widget:**
 
 - Verify `ILayeredTooltipWidget` interface implementation
-- Confirm `GetOnTooltipDestroyDelegate()` implementation
+- Confirm the widget Blueprint's parent class is `LayeredTooltipUserWidget` (or derives from it)
+- In C++, confirm `GetOnTooltipDestroyDelegate()` is implemented and broadcast when the widget is destroyed
 - Check widget class is set in plugin settings
 
 **Tooltip Object (C++ Only):**
@@ -65,13 +72,13 @@ sidebar_position: 8
 
 **Settings Application:**
 
-- Some settings require editor restart
+- After changing the widget or text provider class, restart Play In Editor
 - Check project settings file (`DefaultGame.ini`)
 
 **Plugin Activation:**
 
 - Verify plugin activation status in `Edit → Plugins`
-- Check engine version compatibility (UE 5.5 or higher)
+- Check engine version compatibility (see [Supported Versions](./Getting%20Started/Installation.md#supported-versions))
 
 #### Packaging-Related Issues
 

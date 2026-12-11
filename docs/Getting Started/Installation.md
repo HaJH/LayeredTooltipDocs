@@ -2,7 +2,16 @@
 sidebar_position: 1
 ---
 
-> Supports Unreal Engine 5.5 and later versions.
+> Supports Unreal Engine 5.5 through 5.9.
+
+#### Supported Versions
+
+| Unreal Engine | Plugin version |
+| --- | --- |
+| 5.8, 5.9 | 1.2 |
+| 5.5, 5.6, 5.7 | 1.0 |
+
+Features marked **1.1+** or **1.2+** in this documentation are not available in the 1.0 builds. See the [Release Notes](../Release%20Notes.md) for what changed in each version.
 
 #### Installing the Plugin
 
@@ -35,5 +44,7 @@ sidebar_position: 1
 #### Sample Project
 
 > A comprehensive sample project demonstrates the tooltip system's structure and usage. The sample includes Blueprints, tooltip UI configuration examples, and related String Tables and Data Tables.
+
+The sample project was made with Unreal Engine 5.5.
 
 ##### [Download](https://drive.google.com/file/d/1KXXJ6dQuyqh8ZUkiq7qAvEDdRokebBEg/view?usp=sharing) | [GitHub](https://github.com/HaJH/LayeredTooltipSample/releases/tag/v1.0_ue5.5)

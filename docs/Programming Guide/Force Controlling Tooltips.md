@@ -47,7 +47,26 @@ sidebar_position: 4
     bool bEnabled = ULayeredTooltipFunctionLibrary::AreLayeredTooltipsEnabled();
     ```
     
-2. **Status Queries**
+2. **Enable/Disable Automatic Pinning** (C++ only, 1.2+)
+
+    ```cpp
+    #include "LayeredTooltipSubsystem.h"
+
+    // Stop tooltips from pinning on hover while an item is being dragged
+    void UInventoryWidget::SetDragging(bool bDragging)
+    {
+        if (ULayeredTooltipSubsystem* Tooltips = ULayeredTooltipSubsystem::Get(this))
+        {
+            Tooltips->SetAutoPinEnabled(!bDragging);
+        }
+    }
+    ```
+
+    Tooltips still appear on hover, and `PinTooltip` and `ForceShowAndPinTooltip` still work. Remember to turn it back on, because the value is kept across level changes.
+
+    To keep a single tooltip from ever being pinned, set `bCanBePinned` to `false` in its trigger data instead. This also works in Blueprints.
+
+3. **Status Queries**
     
     ```cpp
     // Check if any tooltips are currently displayed
@@ -78,6 +97,10 @@ static void CloseAllTooltips();
 // System control
 static void SetLayeredTooltipsEnable(bool bEnabled);
 static bool AreLayeredTooltipsEnabled();
+
+// Automatic pinning (ULayeredTooltipSubsystem, C++ only, 1.2+)
+void SetAutoPinEnabled(bool bEnabled);
+bool IsAutoPinEnabled() const;
 
 // Status queries
 static bool IsAnyLayeredTooltipVisible();

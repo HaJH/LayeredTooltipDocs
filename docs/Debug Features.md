@@ -18,16 +18,19 @@ Check `Project Settings → Plugins → LayeredTooltip Settings → Layered Tool
 **Visual Debugging:**
 
 - Highlight registered tooltip trigger areas
-- Display tooltip trigger object information on screen
-- Visualize active tooltip hierarchy structure
+- Display the number of triggers and the names of registered objects on screen
+
+Visual debugging is available only in the editor.
 
 ![5.Debug Features-20250802153011109.webp](/assets/Debug%20Features/5.Debug%20Features-20250802153011109.webp)
 
 **Log Output:**
 
-- Log tooltip registration/unregistration events
-- Track trigger state changes
-- Output metadata content
+Trigger registration and pinning are logged at the `Verbose` level, whether or not debug mode is on. To see them, enter the following in the console:
+
+```
+Log LogLayeredTooltip Verbose
+```
 
 #### Checking Debug Information
 
@@ -36,15 +39,15 @@ Check `Project Settings → Plugins → LayeredTooltip Settings → Layered Tool
 ![5.Debug Features-20250802153218307.webp](/assets/Debug%20Features/5.Debug%20Features-20250802153218307.webp)
 
 ```
-(Layered Tooltip Trigger - Widget Count: 5, Object Count: 3)
-MyButton_Widget
-ItemSlot_1
-SkillButton_Fire
+(Layered Tooltip Trigger - Widget Count : 5, Object Count: 3)
 NPCInteraction_Guard
 QuestGiver_Merchant
+TreasureChest
 ```
 
-**Metadata Output:** When text ID is not found, raw metadata is displayed:
+Only registered objects are listed by name. Widgets are highlighted on screen instead.
+
+**Metadata Output:** When debug mode is on and the default text provider has no string table, the tooltip shows its raw metadata:
 
 ```
 ----Raw Metadata----
@@ -59,7 +62,7 @@ Category: weapon
 **Runtime Debug Control:**
 
 ```cpp
-// Enable/disable at runtime in Blueprint or C++
+// Enable/disable at runtime in C++
 ULayeredTooltipSettings* Settings = ULayeredTooltipSettings::Get();
 Settings->bLayeredTooltipDebug = true;
 ```
@@ -92,4 +95,4 @@ Settings->bLayeredTooltipDebug = true;
 
 - Debug mode may impact performance; use only during development
 - Disable debug mode in packaged builds
-- Some settings may require an engine restart
+- The debug setting takes effect immediately, without restarting

@@ -37,7 +37,7 @@ private:
 **Component Implementation:**
 
 ```cpp
-UCLASS(BlueprintSpawnableComponent)
+UCLASS(meta = (BlueprintSpawnableComponent))
 class UMyTooltipComponent : public UActorComponent, public ILayeredTooltipObject
 {
     GENERATED_BODY()
@@ -89,7 +89,7 @@ virtual bool ShouldObjectTriggerTooltip() const override
 
 **OverrideTooltipPositionInViewport()**
 
-- Customize tooltip position
+- Customize tooltip position. `OutPosition` replaces the cursor position, so the tooltip offset and screen boundaries still apply.
 - Return `false` to use default cursor position
 
 ```cpp

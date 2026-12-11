@@ -59,10 +59,12 @@ void UDynamicTooltip::OnLayeredTooltipPinned_Implementation(bool bPinned)
         GetWorld()->GetTimerManager().SetTimer(UpdateTimer, this, 
             &UDynamicTooltip::UpdateContent, 0.5f, true);
     }
-    else
-    {
-        GetWorld()->GetTimerManager().ClearTimer(UpdateTimer);
-    }
+}
+
+void UDynamicTooltip::NativeDestruct()
+{
+    GetWorld()->GetTimerManager().ClearTimer(UpdateTimer);
+    Super::NativeDestruct();
 }
 ```
 
@@ -84,6 +86,10 @@ FText UDynamicTextProvider::ResolveText_Implementation(const FLayeredToolTipTrig
 ```
 
 ##### Safe Usage
+
+**Keeping the Payload Alive:**
+
+Registering a trigger does not keep its payload alive. Hold a reference to the payload yourself, for example in a `UPROPERTY`, for as long as the trigger is registered.
 
 **Caching with Weak References:**
 

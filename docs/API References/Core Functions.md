@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 ---
-> `ULayeredTooltipFunctionLibrary` is a Blueprint function library that provides access to all tooltip system features.
+> `ULayeredTooltipFunctionLibrary` is a Blueprint function library that provides access to most tooltip system features. A few features are available only in C++ through [`ULayeredTooltipSubsystem`](#c-subsystem).
 
 #### Registration & Management
 
@@ -16,6 +16,15 @@ static void RegisterWidgetAsTooltipTrigger(UWidget* InWidget, const FLayeredTool
     - `InWidget`: Widget to register (must be added to layout)
     - `TooltipTriggerData`: Tooltip data and settings
     - `bTransient`: If true, creates a transient trigger (automatically removed when tooltip hierarchy changes)
+
+`FLayeredToolTipTriggerData` has the following members:
+
+| Member | Default | Description |
+| --- | --- | --- |
+| `TooltipText` | Empty | Text to display. The default text provider uses this first when it is set. |
+| `TooltipData` | Empty | Key-value metadata passed to the text provider and tooltip widget |
+| `bCanBePinned` | `true` | If false, this trigger's tooltip cannot be pinned |
+| `TriggerPayload` | `nullptr` | Object passed to the text provider and tooltip widget |
 
 **UnregisterTooltipTriggerByWidget**
 
@@ -101,14 +110,14 @@ static void SetTooltipTriggerOffset(UObject* InTriggerObject, const FVector2D& I
 
 - **Description:** Set position offset for specific trigger
 - **Parameters:**
-    - `InOffset`: Pixel offset (x: left/right, y: up/down)
+    - `InOffset`: Distance from the anchor in pixels (x: horizontal distance, y: distance above). Overrides **Tooltip Position Offset** in the plugin settings.
 
 #### Query Functions
 
 **GetLayeredTooltipWidget**
 
 ```cpp
-static UUserWidget* GetLayeredTooltipWidget(const UObject* InTriggerObject);
+static UUserWidget* GetLayeredTooltipWidget(const UObject* TriggerObject);
 ```
 
 - **Description:** Returns tooltip widget associated with trigger object
@@ -204,6 +213,7 @@ static FVector2D CalculateTooltipPositionAtCursor(UWidget* Widget, FVector2D InO
 
 - **Description:** Calculate optimal tooltip position based on mouse cursor
 - **Return Value:** Tooltip position considering screen boundaries (viewport coordinates)
+- **Note:** The positioning functions place the widget on the right whenever it fits. They do not remember which side it was on before.
 
 **CalculateClampedTooltipPosition**
 
@@ -244,3 +254,40 @@ static ULayeredTooltipSettings* GetLayeredTooltipSettings();
 
 - **Description:** Return plugin settings instance
 - **Purpose:** Read settings at runtime, dynamic configuration changes
+
+#### C++ Subsystem
+
+`ULayeredTooltipSubsystem` is the game instance subsystem that runs the tooltip system. Use `ULayeredTooltipFunctionLibrary` for most work, and the subsystem for the features below. These functions are not exposed to Blueprints.
+
+```cpp
+#include "LayeredTooltipSubsystem.h"
+
+// Returns nullptr if there is no game instance
+ULayeredTooltipSubsystem* Tooltips = ULayeredTooltipSubsystem::Get(this);
+```
+
+:::note
+`FLayeredTooltipManager` is deprecated since 1.1. See [Upgrading from 1.0](../Release%20Notes.md#upgrading-from-10).
+:::
+
+**SetAutoPinEnabled** (1.2+)
+
+```cpp
+void SetAutoPinEnabled(bool bEnabled);
+```
+
+- **Description:** Turns automatic pinning on hover on or off. Enabled by default.
+- **Purpose:** Prevent tooltips from pinning while the player is doing something else, such as dragging an item
+- **Behavior:**
+    - Turning it off cancels a pin countdown in progress
+    - Tooltips still appear on hover, and tooltips that are already pinned stay pinned
+    - `PinTooltip` and `ForceShowAndPinTooltip` still work
+    - The value is kept until you change it or the game instance ends
+
+**IsAutoPinEnabled** (1.2+)
+
+```cpp
+bool IsAutoPinEnabled() const;
+```
+
+- **Description:** Check if automatic pinning on hover is enabled

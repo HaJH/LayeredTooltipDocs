@@ -79,7 +79,7 @@ virtual void OnObjectTooltipOpened() {}
 virtual bool OverrideTooltipPositionInViewport(FVector2D& OutPosition) = 0;
 ```
 
-- **Parameters:** `OutPosition` - [Out] Screen position for tooltip
+- **Parameters:** `OutPosition` - [Out] Viewport position to use in place of the cursor. The tooltip offset and screen boundaries still apply.
 - **Returns:** True to use custom position, false for default
 - **Note:** Pure virtual function
 
